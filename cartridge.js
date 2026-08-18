@@ -101,13 +101,19 @@ const CHANNEL_PLANS = channelPlans(Stegassette.CHANNEL_NAMES);
  * What is left is not quite all good, which is why `encodeVerified` exists.
  */
 function randomPattern() {
-  const { KEYLESS_KEYMAPS, KEYMAP_NAMES, LOSSLESS_COMBINES, TRAVERSAL_NAMES } =
-    Stegassette;
+  const {
+    KEYLESS_KEYMAPS,
+    KEYMAP_NAMES,
+    LOSSLESS_COMBINES,
+    TRAVERSAL_LEGACY,
+    TRAVERSAL_NAMES,
+  } = Stegassette;
   return {
     channels: pick(CHANNEL_PLANS),
     combine: pick(LOSSLESS_COMBINES),
     keymap: pick(KEYMAP_NAMES.filter((name) => !KEYLESS_KEYMAPS.has(name))),
-    traversal: pick(TRAVERSAL_NAMES),
+    // center-out is decode-only (superseded by radial) — see TRAVERSAL_LEGACY
+    traversal: pick(TRAVERSAL_NAMES.filter((name) => !TRAVERSAL_LEGACY[name])),
   };
 }
 
