@@ -2,6 +2,7 @@ import { Controller, EDIT_HASH } from "./controller.js";
 import { chordTypes, roots } from "./chords.js";
 import { BPM_MAX, BPM_MIN, RHYTHMS, VOICES } from "./sounds.js";
 import { exportImage, openLoadDialog, watchDrops } from "./cartridge.js";
+import { openPresets } from "./presets.js";
 import { HARP_SIDES, LAYOUTS, layoutCells } from "./layout.js";
 import {
   CUSTOM_THEME_ID,
@@ -81,6 +82,7 @@ const checkFx = document.getElementById("fx");
 const checkLabels = document.getElementById("labels");
 const selectHarpSide = document.getElementById("harp-side");
 const selectLayout = document.getElementById("layout");
+const presetsButton = document.getElementById("presets");
 const saveButton = document.getElementById("save");
 const loadButton = document.getElementById("load");
 const selectTheme = document.getElementById("theme");
@@ -266,6 +268,15 @@ function configurationPortrait() {
   });
   return out;
 }
+
+/**
+ * The presets sheet. Same destination as `load`, by a different road: one
+ * reads a picture you go and find, the other a picture already here.
+ *
+ * The panel stays up behind it, so closing the sheet without choosing puts
+ * you back where you were rather than back on the instrument.
+ */
+presetsButton.addEventListener("click", () => openPresets(applyLoaded));
 loadButton.addEventListener("click", () => openLoadDialog(applyLoaded));
 
 // Dropping an exported image anywhere works too, which is the desktop path.

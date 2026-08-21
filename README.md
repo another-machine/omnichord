@@ -36,6 +36,34 @@ The one thing still on the canvas is **edit chords**, because it *is* the chord
 grid — tap chords there to drop them from the set. A bar across the top says so
 while you are in it. It rides the URL hash, so the back button leaves it.
 
+## Presets
+
+`menu → presets` opens a sheet of twelve setups that ship with the instrument.
+Tap a picture and it loads.
+
+Each file in `presets/` is a stegassette. The picture is a screenshot of the
+instrument holding that setup, and hidden inside it is the `omnichord.json` the
+app reads — the same file `save` writes, so a preset and a setup you made are
+the same kind of thing. Nothing in this repo restates a preset's chords,
+voices, tempo or theme: `presets.js` carries the list and the names and nothing
+else, and the picture is the only copy of the rest.
+
+A preset is a palette and a sound, not a transcription. The names say what each
+one was chosen to sit under.
+
+They are built by the `omnichord` job in
+[another-machine/stegassette-jobs](https://github.com/another-machine/stegassette-jobs).
+To change one: load it, edit it, save the image, and put it back through that
+job. To add one: drop the PNG in `presets/` and give it a line in `presets.js`.
+
+Those images must carry a Display P3 tag, which that job adds — so run
+`npm run jobs:omnichord`, not `jobs:omnichord:png` on its own. Without the tag
+the browser converts the pixels on the way into a canvas, and the settings
+decode to noise because `@amplib/steganography` reads every carrier through a
+display-p3 context. The tag makes that conversion a no-op. A preset arriving
+here any other way needs the same treatment. Nothing else touches the bytes:
+there is no build, so what the job wrote is what gets served.
+
 ## Layout
 
 Three arrangements, on the `layout` select. The difference between them is what
