@@ -85,7 +85,7 @@ export function openPresets(onParams) {
     tile.addEventListener("click", async (event) => {
       event.stopPropagation();
       await arrived;
-      const params = image.naturalWidth ? readImage(image) : null;
+      const params = image.naturalWidth ? await readImage(image) : null;
       if (!params) {
         name.textContent = "unreadable";
         return;

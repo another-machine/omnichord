@@ -646,14 +646,16 @@
       1.5.1–1.5.3 also added Stegaprint and reworked RevealSurface, neither of
       which this page touches — that is most of why the bundle grew from 90KB
       to 134KB. cartridge.js only wants Stegassette and createDropReader,
-      which every one of those left alone.
+      which every one of those left alone. 1.7.0 added readImg, which loads
+      read through: before it, a cartridge not made in a browser (Node, the
+      app) decoded as noise, because the codec's canvas was display-p3.
     -->
     <script type="importmap">
       {
         "imports": {
           "@amplib/music-theory": "https://unpkg.com/@amplib/music-theory@0.1.0/dist/index.js",
           "@amplib/sound-synthesis": "https://unpkg.com/@amplib/sound-synthesis@0.2.0/dist/index.js",
-          "@amplib/steganography": "https://unpkg.com/@amplib/steganography@1.5.3/dist/index.js"
+          "@amplib/steganography": "https://unpkg.com/@amplib/steganography@1.7.0/dist/index.js"
         }
       }
     </script>

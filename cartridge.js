@@ -300,10 +300,14 @@ export function exportImage({ source, params }) {
  * Pull settings back out of an image. Returns null rather than throwing — a
  * dropped file is as likely to be an ordinary picture as one of ours, and that
  * is not an error worth breaking on.
+ *
+ * `readImg` takes the file's bytes as written, whatever color profile it
+ * carries. Drawing the <img> into a canvas would convert a tagged file, so a
+ * cartridge from another browser, Node, or the app would read as noise.
  */
-export function readImage(image) {
+export async function readImage(image) {
   try {
-    const text = decodeSettings(image);
+    const text = decodeSettings(await Stegassette.readImg(image));
     return text === null ? null : JSON.parse(text);
   } catch (e) {
     return null;
@@ -325,9 +329,10 @@ export function openLoadDialog(onParams) {
     if (!file) return;
     const url = URL.createObjectURL(file);
     const image = new Image();
-    image.addEventListener("load", () => {
+    image.addEventListener("load", async () => {
+      const params = await readImage(image);
       URL.revokeObjectURL(url);
-      onParams(readImage(image));
+      onParams(params);
     });
     image.addEventListener("error", () => {
       URL.revokeObjectURL(url);
@@ -345,7 +350,7 @@ export function watchDrops(onParams) {
     element: document.body,
     onFailure: () => onParams(null),
     onSuccess: ({ imageElements }) => {
-      if (imageElements[0]) onParams(readImage(imageElements[0]));
+      if (imageElements[0]) readImage(imageElements[0]).then(onParams);
     },
   });
 }
